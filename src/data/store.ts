@@ -1,3 +1,10 @@
+import heroClassicChronograph from '../assets/images/hero_classic_chronograph_1796551163939.jpg';
+import watchExecutiveLeather from '../assets/images/watch_executive_leather_1796551164696.jpg';
+import watchMidnightBlackSteel from '../assets/images/watch_midnight_black_steel_1796551162853.jpg';
+import watchMinimalWhiteDial from '../assets/images/watch_minimal_white_dial_1796551164024.jpg';
+import watchRoseGoldClassic from '../assets/images/watch_rose_gold_classic_1796551163704.jpg';
+import watchSportBlackEdition from '../assets/images/watch_sport_black_edition_1796551164393.jpg';
+
 export type WatchCategoryName =
   | 'All'
   | "Men's Watches"
@@ -132,13 +139,29 @@ export interface ContactMessageRecord {
   createdAtText: string;
 }
 
+
+const LOCAL_WATCH_IMAGES: Record<string, string> = {
+  'hero_classic_chronograph_1796551163939.jpg': heroClassicChronograph,
+  'watch_executive_leather_1796551164696.jpg': watchExecutiveLeather,
+  'watch_midnight_black_steel_1796551162853.jpg': watchMidnightBlackSteel,
+  'watch_minimal_white_dial_1796551164024.jpg': watchMinimalWhiteDial,
+  'watch_rose_gold_classic_1796551163704.jpg': watchRoseGoldClassic,
+  'watch_sport_black_edition_1796551164393.jpg': watchSportBlackEdition,
+};
+
+export function resolveWatchImage(value: string): string {
+  const normalized = String(value || '').trim();
+  const filename = normalized.split('/').pop() || '';
+  return LOCAL_WATCH_IMAGES[filename] || normalized;
+}
+
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   heroHeadline: 'TIMELESS ELEGANCE. UNMATCHED STYLE.',
   heroSubheading:
     'Discover the art of luxury with our exclusive collection of premium watches.',
   announcementText:
     'Free Express Delivery Across Pakistan · Cash on Delivery Available · Concierge 0341 7497785',
-  bannerImageUrl: '/src/assets/images/hero_classic_chronograph_1796551163939.jpg',
+  bannerImageUrl: heroClassicChronograph,
   logoUrl: '',
   contactPhone: '0341 7497785',
   contactWhatsApp: '923417497785',
@@ -159,37 +182,37 @@ export const CATEGORY_CARDS: {
     id: "Men's Watches",
     title: "Men's Watches",
     subtitle: 'Architectural Steel & Chronograph',
-    image: '/src/assets/images/watch_executive_leather_1796551164696.jpg',
+    image: watchExecutiveLeather,
   },
   {
     id: "Women's Watches",
     title: "Women's Watches",
     subtitle: 'Slim Bauhaus & Champagne Gold',
-    image: '/src/assets/images/watch_minimal_white_dial_1796551164024.jpg',
+    image: watchMinimalWhiteDial,
   },
   {
     id: 'Luxury Watches',
     title: 'Luxury Watches',
     subtitle: '18K Rose Gold & Heritage Craft',
-    image: '/src/assets/images/watch_rose_gold_classic_1796551163704.jpg',
+    image: watchRoseGoldClassic,
   },
   {
     id: 'Classic Watches',
     title: 'Classic Watches',
     subtitle: 'Enduring Dress Proportions',
-    image: '/src/assets/images/hero_classic_chronograph_1796551163939.jpg',
+    image: heroClassicChronograph,
   },
   {
     id: 'Modern Watches',
     title: 'Modern Watches',
     subtitle: 'Matte Obsidian & Integrated Links',
-    image: '/src/assets/images/watch_midnight_black_steel_1796551162853.jpg',
+    image: watchMidnightBlackSteel,
   },
   {
     id: 'Premium Collection',
     title: 'Premium Collection',
     subtitle: 'Ceramic Tachymeter & Sport Editions',
-    image: '/src/assets/images/watch_sport_black_edition_1796551164393.jpg',
+    image: watchSportBlackEdition,
   },
 ];
 
@@ -211,9 +234,9 @@ export const DEFAULT_WATCHES: WatchProduct[] = [
     description:
       'Engineered for poised presence from executive meetings to evening occasions. Features a deep obsidian dial, luminous gold baton indices, sapphire-coated crystal, and solid dual-finish links.',
     images: [
-      '/src/assets/images/hero_classic_chronograph_1796551163939.jpg',
-      '/src/assets/images/watch_sport_black_edition_1796551164393.jpg',
-      '/src/assets/images/watch_executive_leather_1796551164696.jpg',
+      heroClassicChronograph,
+      watchSportBlackEdition,
+      watchExecutiveLeather,
     ],
     colors: ['Champagne Gold & Steel', 'Obsidian Steel'],
     specs: {
@@ -244,9 +267,9 @@ export const DEFAULT_WATCHES: WatchProduct[] = [
     description:
       'An integrated matte-black case paired with high-contrast champagne gold markers for effortless legibility. Balanced wrist weight with a concealed deployment clasp.',
     images: [
-      '/src/assets/images/watch_midnight_black_steel_1796551162853.jpg',
-      '/src/assets/images/watch_sport_black_edition_1796551164393.jpg',
-      '/src/assets/images/hero_classic_chronograph_1796551163939.jpg',
+      watchMidnightBlackSteel,
+      watchSportBlackEdition,
+      heroClassicChronograph,
     ],
     colors: ['Matte Midnight Black', 'Brushed Graphite'],
     specs: {
@@ -277,9 +300,9 @@ export const DEFAULT_WATCHES: WatchProduct[] = [
     description:
       'Timeless dress proportions featuring sculpted lugs, applied Roman numerals, and a clean three-o’clock date window paired with supple cognac calfskin leather.',
     images: [
-      '/src/assets/images/watch_rose_gold_classic_1796551163704.jpg',
-      '/src/assets/images/watch_minimal_white_dial_1796551164024.jpg',
-      '/src/assets/images/watch_executive_leather_1796551164696.jpg',
+      watchRoseGoldClassic,
+      watchMinimalWhiteDial,
+      watchExecutiveLeather,
     ],
     colors: ['18K Rose Gold & Cognac', 'Ivory & Espresso'],
     specs: {
@@ -310,9 +333,9 @@ export const DEFAULT_WATCHES: WatchProduct[] = [
     description:
       'Refined everyday tailoring for the wrist. The sunburst charcoal dial shifts gracefully in natural daylight, anchored by a signature 12 o’clock Roman marker.',
     images: [
-      '/src/assets/images/watch_executive_leather_1796551164696.jpg',
-      '/src/assets/images/watch_rose_gold_classic_1796551163704.jpg',
-      '/src/assets/images/hero_classic_chronograph_1796551163939.jpg',
+      watchExecutiveLeather,
+      watchRoseGoldClassic,
+      heroClassicChronograph,
     ],
     colors: ['Espresso Leather', 'Slate & Gold'],
     specs: {
@@ -343,9 +366,9 @@ export const DEFAULT_WATCHES: WatchProduct[] = [
     description:
       'Distilled to pure horological balance. At just 7.4mm thin, the Minimal White Dial glides effortlessly beneath tailored cuffs and formal sleeves alike.',
     images: [
-      '/src/assets/images/watch_minimal_white_dial_1796551164024.jpg',
-      '/src/assets/images/watch_rose_gold_classic_1796551163704.jpg',
-      '/src/assets/images/watch_executive_leather_1796551164696.jpg',
+      watchMinimalWhiteDial,
+      watchRoseGoldClassic,
+      watchExecutiveLeather,
     ],
     colors: ['Pearl White & Black Strap', 'Champagne & Ivory'],
     specs: {
@@ -376,9 +399,9 @@ export const DEFAULT_WATCHES: WatchProduct[] = [
     description:
       'Designed for dynamic pace and weekend endurance. Equipped with an engraved tachymeter scale, triple chronograph registers, and contoured sweat-resistant strap.',
     images: [
-      '/src/assets/images/watch_sport_black_edition_1796551164393.jpg',
-      '/src/assets/images/watch_midnight_black_steel_1796551162853.jpg',
-      '/src/assets/images/hero_classic_chronograph_1796551163939.jpg',
+      watchSportBlackEdition,
+      watchMidnightBlackSteel,
+      heroClassicChronograph,
     ],
     colors: ['Ceramic Black & Gold', 'Stealth Matte'],
     specs: {
@@ -397,27 +420,27 @@ export const DEFAULT_WATCHES: WatchProduct[] = [
 export const STUDIO_IMAGE_PRESETS = [
   {
     label: 'Classic Chronograph (Gold & Steel)',
-    url: '/src/assets/images/hero_classic_chronograph_1796551163939.jpg',
+    url: heroClassicChronograph,
   },
   {
     label: 'Midnight Black Steel',
-    url: '/src/assets/images/watch_midnight_black_steel_1796551162853.jpg',
+    url: watchMidnightBlackSteel,
   },
   {
     label: 'Rose Gold Classic',
-    url: '/src/assets/images/watch_rose_gold_classic_1796551163704.jpg',
+    url: watchRoseGoldClassic,
   },
   {
     label: 'Executive Leather',
-    url: '/src/assets/images/watch_executive_leather_1796551164696.jpg',
+    url: watchExecutiveLeather,
   },
   {
     label: 'Minimal White Dial',
-    url: '/src/assets/images/watch_minimal_white_dial_1796551164024.jpg',
+    url: watchMinimalWhiteDial,
   },
   {
     label: 'Sport Black Edition',
-    url: '/src/assets/images/watch_sport_black_edition_1796551164393.jpg',
+    url: watchSportBlackEdition,
   },
 ];
 
