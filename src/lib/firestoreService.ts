@@ -20,6 +20,7 @@ import {
   CustomerProfile,
   DEFAULT_SITE_CONFIG,
   DEFAULT_WATCHES,
+  resolveWatchImage,
   OrderRecord,
   OrderStatus,
   ReviewRecord,
@@ -69,7 +70,7 @@ export async function fetchProducts(): Promise<WatchProduct[]> {
         featured: Boolean(data.featured),
         tagline: String(data.tagline ?? ''),
         description: String(data.description ?? ''),
-        images: Array.isArray(data.images) ? data.images.map(String) : [],
+        images: Array.isArray(data.images) ? data.images.map((image) => resolveWatchImage(String(image))) : [],
         colors: Array.isArray(data.colors) ? data.colors.map(String) : ['Standard'],
         specs: {
           caseDiameter: String(data.specs?.caseDiameter ?? '40 mm'),
@@ -155,9 +156,9 @@ export async function fetchSiteConfig(): Promise<SiteConfig> {
       announcementText: String(
         data.announcementText ?? DEFAULT_SITE_CONFIG.announcementText,
       ),
-      bannerImageUrl: String(
+      bannerImageUrl: resolveWatchImage(String(
         data.bannerImageUrl ?? DEFAULT_SITE_CONFIG.bannerImageUrl,
-      ),
+      )),
       logoUrl: String(data.logoUrl ?? ''),
       contactPhone: String(data.contactPhone ?? DEFAULT_SITE_CONFIG.contactPhone),
       contactWhatsApp: String(
