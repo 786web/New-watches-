@@ -11,7 +11,7 @@ export const auth = getAuth(app);
 export const storage = getStorage(app);
 export const googleAuthProvider = new GoogleAuthProvider();
 
-export const ADMIN_BOOTSTRAP_EMAIL = 'nicklister68@gmail.com';
+export const ADMIN_BOOTSTRAP_EMAIL = 'abdulmoeen524@gmail.com';
 
 export enum OperationType {
   CREATE = 'create',
