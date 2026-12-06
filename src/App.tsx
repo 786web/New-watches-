@@ -24,15 +24,20 @@ import {
   X,
 } from 'lucide-react';
 import { FormEvent, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { AccountAndAdminModal } from './components/AccountAndAdminModal';
-import { CartDrawer } from './components/CartDrawer';
+const AccountAndAdminModal = lazy(() => import('./components/AccountAndAdminModal').then((module) => ({ default: module.AccountAndAdminModal })));
+
+const CartDrawer = lazy(() => import('./components/CartDrawer').then((module) => ({ default: module.CartDrawer })));
+
 import { Header } from './components/Header';
 const HeroWatch3D = lazy(() => import('./components/HeroWatch3D').then((module) => ({ default: module.HeroWatch3D })));
 
-import { LegalDocType, LegalModal } from './components/LegalModal';
+import type { LegalDocType } from './components/LegalModal';
+const LegalModal = lazy(() => import('./components/LegalModal').then((module) => ({ default: module.LegalModal })));
+
 import { MagneticButton, TiltCard } from './components/MotionPrimitives';
 import { Preloader } from './components/Preloader';
-import { ProductDetailModal } from './components/ProductDetailModal';
+const ProductDetailModal = lazy(() => import('./components/ProductDetailModal').then((module) => ({ default: module.ProductDetailModal })));
+
 import { WatchImage } from './components/WatchImage';
 import {
   buildQuickWhatsAppWatchLink,
@@ -1269,6 +1274,7 @@ export default function App() {
       </a>
 
       {/* Modals & Drawers */}
+      <Suspense fallback={null}>
       <ProductDetailModal
         key={activeWatch?.id ?? 'closed'}
         watch={activeWatch}
@@ -1308,6 +1314,7 @@ export default function App() {
       />
 
       <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
+      </Suspense>
     </div>
   );
 }
