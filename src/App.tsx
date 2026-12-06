@@ -23,11 +23,12 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { FormEvent, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { AccountAndAdminModal } from './components/AccountAndAdminModal';
 import { CartDrawer } from './components/CartDrawer';
 import { Header } from './components/Header';
-import { HeroWatch3D } from './components/HeroWatch3D';
+const HeroWatch3D = lazy(() => import('./components/HeroWatch3D').then((module) => ({ default: module.HeroWatch3D })));
+
 import { LegalDocType, LegalModal } from './components/LegalModal';
 import { MagneticButton, TiltCard } from './components/MotionPrimitives';
 import { Preloader } from './components/Preloader';
@@ -463,7 +464,9 @@ export default function App() {
 
               {/* 3D Interactive Watch Showcase */}
               <div className="lg:col-span-6">
-                <HeroWatch3D fallbackImage={siteConfig.bannerImageUrl} />
+                <Suspense fallback={<div className="min-h-[320px] sm:min-h-[440px] rounded-3xl bg-[#F8F7F3] animate-pulse" aria-label="Loading 3D watch preview" />}>
+                  <HeroWatch3D fallbackImage={siteConfig.bannerImageUrl} />
+                </Suspense>
               </div>
             </div>
           </div>
