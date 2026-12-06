@@ -1,0 +1,6 @@
+{
+  "name": "MY WATCH",
+  "description": "MY WATCH — Luxury in Your Hands. Curated classic, sport, and dress timepieces crafted for style, precision, and prestige.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
